@@ -1,0 +1,44 @@
+<!-- 1. index.html - P¨¢gina de Inicio con Ingreso de Nombre y Video (Dise?o: Fondo estelar con animaciones c¨®smicas) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gu¨ªa Estelar de Scratch - Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Orbitron', sans-serif; background: #0a0a23; color: #fff; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; position: relative; }
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; animation: twinkle 5s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .container { text-align: center; background: rgba(255,255,255,0.05); padding: 3rem; border-radius: 20px; box-shadow: 0 0 50px rgba(255,255,255,0.2); max-width: 600px; animation: float 6s ease-in-out infinite; }
+        h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 0 0 20px #fff; }
+        .video { position: relative; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; }
+        .video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 10px; }
+        input { padding: 1rem; width: 80%; margin-bottom: 1rem; border-radius: 50px; border: none; background: rgba(255,255,255,0.1); color: #fff; }
+        button { padding: 1rem 2rem; background: #ffcc00; color: #0a0a23; border: none; border-radius: 50px; cursor: pointer; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <h1>Gu¨ªa Estelar de Scratch</h1>
+        <p>Proyecto de grado: Aprende programaci¨®n para b¨¢sica superior</p>
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID_AQUI" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <form id="form">
+            <input type="text" id="nombre" placeholder="Ingresa tu nombre estelar..." required>
+            <button type="submit">?Lanzar!</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('form').addEventListener('submit', e => {
+            e.preventDefault();
+            localStorage.setItem('nombre', document.getElementById('nombre').value);
+            window.location.href = 'bienvenida.html';
+        });
+    </script>
+</body>
+</html>
